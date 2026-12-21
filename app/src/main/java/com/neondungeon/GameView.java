@@ -41,6 +41,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
     }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
+        game.viewW = Math.max(1, getWidth()); game.viewH = Math.max(1, getHeight());
         game.onTouch(e);
         return true;
     }

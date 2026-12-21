@@ -8,9 +8,10 @@ import java.util.*;
 
 public class Game {
     public static final int W = 960, H = 640;
+    public volatile int viewW = 960, viewH = 640;
     public boolean[] keys = new boolean[6];
     public Entity player;
-    public ArrayList<Entity> entities = new ArrayList<>();
+    public List<Entity> entities = new ArrayList<>();
     public ArrayList<Entity> bullets = new ArrayList<>();
     public Dungeon dungeon;
     public int state = 0; // 0 меню 1 игра 2 пауза 3 смерть 4 уровень 5 скины 6 помощь 7 магазин оружия
@@ -347,7 +348,7 @@ public class Game {
 
     // ---------------- сенсорный ввод ----------------
     public void onTouch(MotionEvent e) {
-        float x = e.getX() * W / getWidth(), y = e.getY() * H / getHeight();
+        float x = e.getX() * W / viewW, y = e.getY() * H / viewH;
         int action = e.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
             int idx = e.getActionIndex();
@@ -355,7 +356,7 @@ public class Game {
         } else if (action == MotionEvent.ACTION_MOVE) {
             for (int i = 0; i < e.getPointerCount(); i++) {
                 if (e.getPointerId(i) == joyPointer) {
-                    float px = e.getX(i) * W / getWidth(), py = e.getY(i) * H / getHeight();
+                    float px = e.getX(i) * W / viewW, py = e.getY(i) * H / viewH;
                     updateJoy(px, py);
                 }
             }
